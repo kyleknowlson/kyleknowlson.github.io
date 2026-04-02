@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kyle Knowlson — Wealth Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4efe6;
+    --bg2: #ebe4d8;
+    --bg3: #e2dacb;
+    --card: #faf7f2;
+    --border: #cfc8ba;
+    --accent: #2d5a4e;
+    --accent2: #3d7a6a;
+    --muted: #9a8e80;
+    --text: #1e1a14;
+    --text2: #5c5248;
+    --red: #b85c44;
+    --gold: #9a7c3a;
+    --teal-light: #e8f2ef;
+    --teal-mid: #c2ddd6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(45,90,78,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,90,78,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 48px;
+    border-bottom: 1px solid rgba(42,53,48,0.6);
+    background: rgba(244,239,230,0.92);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.8rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #e8f2ef 0%, #f4efe6 55%);
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    z-index: 1;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 28px;
+    color: var(--text);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 440px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 13px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent2); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text2);
+    padding: 13px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO STATS CARD */
+  .hero-card {
+    border-left: 3px solid var(--accent) !important;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+    animation: fadeUp 0.8s 0.3s both;
+  }
+
+  .hero-card::before {
+    content: 'MODEL PORTFOLIO — CORE GROWTH · LONG-TERM GROWTH CLIENT';
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .port-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .port-return {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .mini-holdings {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mini-holding {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+
+  .holding-ticker {
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    color: var(--text);
+    font-size: 0.78rem;
+  }
+
+  .holding-name { color: var(--text2); font-size: 0.75rem; }
+
+  .holding-bar-wrap {
+    flex: 1;
+    margin: 0 16px;
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+  }
+
+  .holding-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+
+  .holding-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text2);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* ── SECTION COMMON ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 48px;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  .section-sub {
+    color: var(--text2);
+    font-size: 0.95rem;
+    max-width: 540px;
+    margin-bottom: 56px;
+    line-height: 1.75;
+  }
+
+  /* ── PORTFOLIO SECTION ── */
+  #portfolios { background: var(--bg2); }
+
+  .port-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .port-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 24px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .port-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .port-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .port-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px;
+    transition: border-color 0.2s;
+  }
+  .port-card:hover { border-color: var(--accent2); box-shadow: 0 4px 20px rgba(45,90,78,0.08); }
+
+  .port-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .port-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .port-card-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid;
+  }
+
+  .badge-growth { border-color: #2d5a4e; color: #2d5a4e; background: rgba(45,90,78,0.06); }
+  .badge-income { border-color: #9a7c3a; color: #9a7c3a; background: rgba(154,124,58,0.06); }
+  .badge-esg    { border-color: #3d7a6a; color: #3d7a6a; background: rgba(61,122,106,0.06); }
+  .badge-macro  { border-color: #b85c44; color: #b85c44; background: rgba(184,92,68,0.06); }
+
+  .port-card-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-item {}
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .stat-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .stat-val.green { color: var(--accent); }
+  .stat-val.red { color: var(--red); }
+  .stat-val.gold { color: var(--gold); }
+
+  .port-card-thesis {
+    font-size: 0.82rem;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+
+  /* Allocation donut */
+  .port-detail {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px;
+    grid-column: 1 / -1;
+  }
+
+  .alloc-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .donut-wrap {
+    position: relative;
+    width: 160px;
+    height: 160px;
+  }
+
+  .donut-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .donut-label span:first-child { font-size: 1.6rem; color: var(--text); }
+  .donut-label span:last-child { font-size: 0.65rem; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 0.08em; }
+
+  .alloc-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .alloc-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 60px 70px;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.8rem;
+  }
+
+  .alloc-name { color: var(--text2); }
+  .alloc-bar-outer { height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; }
+  .alloc-bar-inner { height: 100%; border-radius: 2px; }
+  .alloc-pct { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--text2); text-align: right; }
+  .alloc-val { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--text); text-align: right; }
+
+  /* ── MARKET RECAPS ── */
+  #recaps { background: var(--bg); }
+
+  .recap-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .recap-item {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 32px;
+    align-items: start;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .recap-item:last-child { border-bottom: none; }
+  .recap-item:hover { background: rgba(200,245,160,0.03); }
+
+  .recap-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    padding-top: 3px;
+  }
+
+  .recap-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .recap-preview {
+    font-size: 0.83rem;
+    color: var(--text2);
+    line-height: 1.65;
+    max-width: 600px;
+  }
+
+  .recap-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    background: rgba(45,90,78,0.07);
+    color: var(--accent);
+    border: 1px solid rgba(45,90,78,0.2);
+  }
+
+  .recap-return {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .market-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .market-item {
+    padding: 20px 24px;
+    border-right: 1px solid var(--border);
+  }
+  .market-item:last-child { border-right: none; }
+
+  .market-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .market-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .market-chg {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: linear-gradient(180deg, var(--teal-light) 0%, var(--bg2) 100%); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text2);
+    font-size: 0.95rem;
+    line-height: 1.85;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .skill-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 18px;
+  }
+
+  .skill-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .skill-card p {
+    font-size: 0.8rem;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .coursework-list {
+    list-style: none;
+    margin-top: 8px;
+  }
+
+  .coursework-list li {
+    font-size: 0.83rem;
+    color: var(--text2);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .coursework-list li:last-child { border-bottom: none; }
+
+  .grade {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    padding: 24px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── CHART BAR ── */
+  .sparkline {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 40px;
+    margin-top: 16px;
+  }
+
+  .spark-bar {
+    flex: 1;
+    background: var(--accent);
+    opacity: 0.35;
+    border-radius: 1px;
+    transition: opacity 0.2s;
+  }
+  .spark-bar:hover { opacity: 0.7; }
+  .spark-bar.up { background: var(--accent); }
+  .spark-bar.down { background: var(--red); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left { animation: fadeUp 0.7s ease both; }
+  .hero-card { animation: fadeUp 0.7s 0.2s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    nav { padding: 18px 24px; }
+    .nav-links { gap: 20px; }
+    section { padding: 70px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-inner, .port-grid, .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .alloc-grid { grid-template-columns: 1fr; }
+    .recap-item { grid-template-columns: 1fr; gap: 12px; }
+    .market-bar { grid-template-columns: 1fr; }
+    .market-item { border-right: none; border-bottom: 1px solid var(--border); }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  /* Period toggle buttons */
+  .period-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    background: none;
+    border: none;
+    border-right: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .period-btn:last-child { border-right: none; }
+  .period-btn:hover { color: var(--text); background: rgba(0,0,0,0.04); }
+  .active-period { color: #fff !important; background: var(--accent) !important; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div style="font-family:'DM Mono',monospace; font-size:0.6rem; font-weight:400; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:3px;">Bachelor of Commerce, Finance · Expected 2027</div>
+    Kyle Knowlson
+  </div>
+  <ul class="nav-links">
+    <li><a href="#portfolios">Portfolios</a></li>
+    <li><a href="#recaps">Market Recaps</a></li>
+
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <h1>Building <em>client-focused</em> investment strategies through disciplined portfolio construction and long-term thinking.</h1>
+      <div class="hero-btns">
+        <a href="#portfolios" class="btn-primary">View Portfolios</a>
+        <a href="#recaps" class="btn-ghost">Market Recaps</a>
+        <a href="#about" class="btn-ghost">About Me</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="port-value" id="hero-port-value">Loading...</div>
+      <div class="port-return" id="hero-port-return" style="color:var(--muted)">Fetching prices...</div>
+      <div style="font-size:0.78rem; color:var(--muted); margin-top:6px; font-family:'DM Sans',sans-serif;">Model portfolio — long-term growth client, 10+ year horizon</div>
+      <div class="mini-holdings">
+        <div class="mini-holding">
+          <span class="holding-ticker">VFV</span>
+          <div class="holding-bar-wrap"><div class="holding-bar" style="width:100%"></div></div>
+          <span class="holding-pct">50%</span>
+        </div>
+        <div class="mini-holding">
+          <span class="holding-ticker">XEF</span>
+          <div class="holding-bar-wrap"><div class="holding-bar" style="width:40%"></div></div>
+          <span class="holding-pct">20%</span>
+        </div>
+        <div class="mini-holding">
+          <span class="holding-ticker">QQC</span>
+          <div class="holding-bar-wrap"><div class="holding-bar" style="width:20%"></div></div>
+          <span class="holding-pct">10%</span>
+        </div>
+        <div class="mini-holding">
+          <span class="holding-ticker">XEC</span>
+          <div class="holding-bar-wrap"><div class="holding-bar" style="width:20%"></div></div>
+          <span class="holding-pct">10%</span>
+        </div>
+        <div class="mini-holding">
+          <span class="holding-ticker">Cash</span>
+          <div class="holding-bar-wrap"><div class="holding-bar" style="width:20%; opacity:0.4"></div></div>
+          <span class="holding-pct">10%</span>
+        </div>
+      </div>
+      <div class="sparkline" id="spark"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIOS -->
+<section id="portfolios">
+  <div class="section-inner">
+    <div class="section-label">Client Portfolio Simulations</div>
+    <h2 class="section-title">Model Portfolios</h2>
+    <p class="section-sub">Four client-focused model portfolios — ranging from $250,000 to $1,000,000 — each built around a distinct investment mandate, risk profile, and client persona. Click any portfolio to explore the full details.
+    <p style="font-family:'DM Mono',monospace; font-size:0.68rem; color:var(--muted); letter-spacing:0.06em; margin-top:16px; line-height:1.7; max-width:680px;">Portfolio returns are based on weighted holdings tracked from inception (Jan 2, 2025) using publicly available market data. Portfolios are simulated for educational purposes and do not represent actual accounts.</p></p>
+
+    <div class="port-grid">
+
+      <div class="port-card" onclick="openModal('growth')" style="cursor:pointer;">
+        <div class="port-card-header">
+          <div class="port-card-title">Core Growth Portfolio</div>
+          <div class="port-card-badge badge-growth">Growth</div>
+        </div>
+        <div class="port-card-stats">
+          <div class="stat-item"><div class="stat-label">Equity</div><div class="stat-val">90%</div></div>
+          <div class="stat-item"><div class="stat-label">Horizon</div><div class="stat-val">10+ yrs</div></div>
+          <div class="stat-item"><div class="stat-label">Risk</div><div class="stat-val">Med-High</div></div>
+        </div>
+        <p class="port-card-thesis">$250,000 · Global diversification with a tech tilt — VFV, XEF, XEC, and QQC — built for long-term capital appreciation.</p>
+        <div style="margin-top:16px; font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; color:var(--accent);">View Details →</div>
+      </div>
+
+      <div class="port-card" onclick="openModal('income')" style="cursor:pointer;">
+        <div class="port-card-header">
+          <div class="port-card-title">Income & Capital Preservation</div>
+          <div class="port-card-badge badge-income">Income</div>
+        </div>
+        <div class="port-card-stats">
+          <div class="stat-item"><div class="stat-label">Equity</div><div class="stat-val">55%</div></div>
+          <div class="stat-item"><div class="stat-label">Bonds</div><div class="stat-val">25%</div></div>
+          <div class="stat-item"><div class="stat-label">Risk</div><div class="stat-val">Low</div></div>
+        </div>
+        <p class="port-card-thesis">$600,000 · Dividends and bonds for a retiree — VDY, CDZ, VAB, and ZWC — designed for stable income and capital preservation.</p>
+        <div style="margin-top:16px; font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; color:var(--accent);">View Details →</div>
+      </div>
+
+      <div class="port-card" onclick="openModal('balanced')" style="cursor:pointer;">
+        <div class="port-card-header">
+          <div class="port-card-title">Balanced 60/40 Portfolio</div>
+          <div class="port-card-badge badge-esg">Balanced</div>
+        </div>
+        <div class="port-card-stats">
+          <div class="stat-item"><div class="stat-label">Equity</div><div class="stat-val">60%</div></div>
+          <div class="stat-item"><div class="stat-label">Fixed Inc.</div><div class="stat-val">40%</div></div>
+          <div class="stat-item"><div class="stat-label">Risk</div><div class="stat-val">Moderate</div></div>
+        </div>
+        <p class="port-card-thesis">$300,000 · 100% VBAL — globally diversified, auto-rebalancing, and ideal for clients approaching retirement.</p>
+        <div style="margin-top:16px; font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; color:var(--accent);">View Details →</div>
+      </div>
+
+      <div class="port-card" onclick="openModal('taxefficient')" style="cursor:pointer;">
+        <div class="port-card-header">
+          <div class="port-card-title">Tax-Efficient Growth</div>
+          <div class="port-card-badge badge-macro">Tax Focus</div>
+        </div>
+        <div class="port-card-stats">
+          <div class="stat-item"><div class="stat-label">Equity</div><div class="stat-val">90%</div></div>
+          <div class="stat-item"><div class="stat-label">Turnover</div><div class="stat-val">Low</div></div>
+          <div class="stat-item"><div class="stat-label">Risk</div><div class="stat-val">Med-High</div></div>
+        </div>
+        <p class="port-card-thesis">$1,000,000 · Low-turnover index ETFs and Berkshire Hathaway built to maximize after-tax returns for high-income professionals.</p>
+        <div style="margin-top:16px; font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; color:var(--accent);">View Details →</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PORTFOLIO MODALS ── -->
+<div id="modal-overlay" onclick="closeModal()" style="display:none; position:fixed; inset:0; background:rgba(44,40,32,0.5); z-index:200; backdrop-filter:blur(4px);"></div>
+
+<div id="modal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:min(1100px,96vw); max-height:88vh; overflow-y:auto; background:var(--card); border:1px solid var(--border); z-index:201; padding:0;">
+
+  <!-- Modal Header -->
+  <div id="modal-header" style="padding:28px 32px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:flex-start; position:sticky; top:0; background:var(--card); z-index:1;">
+    <div>
+      <div id="modal-label" style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;"></div>
+      <div id="modal-title" style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:400; color:var(--text);"></div>
+    </div>
+    <button onclick="closeModal()" style="background:none; border:1px solid var(--border); color:var(--muted); font-size:1.2rem; cursor:pointer; padding:6px 12px; line-height:1; font-family:'DM Mono',monospace;">✕</button>
+  </div>
+
+  <div style="padding:28px 32px;">
+
+    <!-- Period Toggle -->
+    <div id="period-toggle" style="display:flex; gap:0; margin-bottom:12px; border:1px solid var(--border); width:fit-content;">
+      <button onclick="setPeriod('inception')" class="period-btn active-period" data-p="inception">Since Inception (Jan 2, 2025)</button>
+      <button onclick="setPeriod('ytd')"       class="period-btn"  data-p="ytd">YTD</button>
+      <button onclick="setPeriod('1y')"        class="period-btn"  data-p="1y">1Y</button>
+      <button onclick="setPeriod('6m')"        class="period-btn"  data-p="6m">6M</button>
+      <button onclick="setPeriod('3m')"        class="period-btn"  data-p="3m">3M</button>
+      <button onclick="setPeriod('1m')"        class="period-btn"  data-p="1m">1M</button>
+    </div>
+
+    <!-- Stats Row -->
+    <div id="modal-stats" style="display:grid; gap:0; border:1px solid var(--border); margin-bottom:28px;"></div>
+
+    <!-- Two col: thesis + client profile -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:28px;">
+      <div style="background:var(--bg2); border:1px solid var(--border); padding:22px;">
+        <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">Investment Thesis</div>
+        <p id="modal-thesis" style="font-size:0.85rem; color:var(--text2); line-height:1.75;"></p>
+      </div>
+      <div style="background:var(--bg2); border:1px solid var(--border); padding:22px;">
+        <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">Client Profile</div>
+        <p id="modal-client" style="font-size:0.85rem; color:var(--text2); line-height:1.75;"></p>
+      </div>
+    </div>
+
+    <!-- Holdings Table -->
+    <div style="margin-bottom:28px;">
+      <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:14px;">Holdings</div>
+      <div style="border:1px solid var(--border);">
+        <div id="modal-holdings-header"></div>
+        <div id="modal-holdings"></div>
+      </div>
+    </div>
+
+    <!-- Price unavailability note -->
+    <div id="price-note" style="display:none; font-family:'DM Mono',monospace; font-size:0.68rem; color:var(--muted); letter-spacing:0.06em; margin-bottom:20px; padding:10px 14px; border:1px solid var(--border); background:var(--bg2);">
+      ⓘ  Price data loads when hosted. Returns are calculated from weighted holdings using publicly available market data from inception (Jan 2, 2025).
+    </div>
+
+    <!-- Allocation -->
+    <div>
+      <div style="font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:14px;">Sector Allocation</div>
+      <div id="modal-alloc" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+// ─────────────────────────────────────────────
+// PORTFOLIO DEFINITIONS
+// Inception: Jan 2, 2025 (first trading day)
+// Each portfolio has its own realistic capital size
+// ─────────────────────────────────────────────
+const PORTFOLIOS = {
+  growth: {
+    label: 'Core Growth Portfolio',
+    title: 'Core Growth Portfolio',
+    capital: 250000,
+    stats: [
+      { label: 'Equity',  val: '90%'      },
+      { label: 'Cash',    val: '10%'      },
+      { label: 'Horizon', val: '10+ yrs'  },
+      { label: 'Risk',    val: 'Med-High' },
+    ],
+    thesis: 'Designed for clients in their peak earning years seeking long-term capital appreciation through broad global diversification with a modest technology tilt. By combining a large S&P 500 ETF, international developed and emerging market exposure, and a NASDAQ growth component, the portfolio captures global equity growth while remaining simple and low-cost.',
+    client: 'A 35-year-old professional — such as an engineer, consultant, or business owner — earning a stable income with low immediate liquidity needs. They have already built an emergency fund and are now focused on long-term wealth accumulation for retirement and future financial independence.',
+    holdings: [
+      { ticker: 'VFV.TO', name: 'Vanguard S&P 500 ETF',           wt: 50 },
+      { ticker: 'XEF.TO', name: 'iShares MSCI EAFE IMI Index ETF', wt: 20 },
+      { ticker: 'XEC.TO', name: 'iShares MSCI Emerging Markets ETF', wt: 10 },
+      { ticker: 'QQC.TO', name: 'Invesco NASDAQ 100 Index ETF (CAD)', wt: 10 },
+      { ticker: 'CASH',   name: 'Money Market',                    wt: 10 },
+    ],
+    alloc: [
+      { name: 'US Large Cap (S&P 500)', pct: 50, color: '#2d5a4e' },
+      { name: 'Intl Developed',         pct: 20, color: '#3d7a6a' },
+      { name: 'Emerging Markets',       pct: 10, color: '#9a7c3a' },
+      { name: 'NASDAQ / Tech',          pct: 10, color: '#c4a96e' },
+      { name: 'Cash / MM',              pct: 10, color: '#a09888' },
+    ],
+  },
+  income: {
+    label: 'Income & Capital Preservation',
+    title: 'Income & Capital Preservation',
+    capital: 600000,
+    stats: [
+      { label: 'Equity',  val: '55%'   },
+      { label: 'Bonds',   val: '25%'   },
+      { label: 'Cash',    val: '20%'   },
+      { label: 'Horizon', val: 'Short' },
+      { label: 'Risk',    val: 'Low'   },
+    ],
+    thesis: 'Structured for clients in retirement who prioritize stable income and capital preservation. Combines high-dividend Canadian equities, US dividend growers, Canadian aggregate bonds, and a covered call ETF to generate consistent cash flow while minimizing downside risk.',
+    client: 'A 65-year-old retiree relying on their investment portfolio alongside pensions to fund living expenses. Capital preservation is the primary objective. The client cannot tolerate large drawdowns and requires stable, predictable income on a regular basis.',
+    holdings: [
+      { ticker: 'VDY.TO', name: 'Vanguard FTSE Canadian High Div.',    wt: 25 },
+      { ticker: 'CDZ.TO', name: 'iShares S&P/TSX Cdn Dividend Aristocrats', wt: 20 },
+      { ticker: 'VAB.TO', name: 'Vanguard Canadian Aggregate Bond',     wt: 25 },
+      { ticker: 'ZWC.TO', name: 'BMO Canadian High Div. Covered Call',  wt: 10 },
+      { ticker: 'CASH',   name: 'Money Market',                         wt: 20 },
+    ],
+    alloc: [
+      { name: 'Canadian Dividend Equity', pct: 25, color: '#2d5a4e' },
+      { name: 'US Dividend Growth',       pct: 20, color: '#3d7a6a' },
+      { name: 'Canadian Bonds',           pct: 25, color: '#9a7c3a' },
+      { name: 'Covered Call ETF',         pct: 10, color: '#c4a96e' },
+      { name: 'Cash / MM',               pct: 20, color: '#a09888' },
+    ],
+  },
+  balanced: {
+    label: 'Balanced 60/40 Portfolio',
+    title: 'Balanced 60/40 Portfolio',
+    capital: 300000,
+    stats: [
+      { label: 'Equity',       val: '60%'      },
+      { label: 'Fixed Income', val: '40%'      },
+      { label: 'Rebalancing',  val: 'Auto'     },
+      { label: 'Horizon',      val: '7-10 yrs' },
+      { label: 'Risk',         val: 'Moderate' },
+    ],
+    thesis: 'Uses VBAL, Vanguard all-in-one balanced ETF — which maintains a globally diversified 60% equity / 40% fixed income split and rebalances automatically. Extremely realistic, used by millions of investors, and requires minimal maintenance.',
+    client: 'A 50-year-old mid-career professional approaching retirement who wants moderate growth while reducing overall portfolio risk. They have meaningful savings already built up and are shifting focus from pure accumulation toward protecting and growing what they have.',
+    holdings: [
+      { ticker: 'VBAL.TO', name: 'Vanguard Balanced ETF Portfolio', wt: 100 },
+    ],
+    alloc: [
+      { name: 'Global Equities (60%)',     pct: 60, color: '#2d5a4e' },
+      { name: 'Global Fixed Income (40%)', pct: 40, color: '#3d7a6a' },
+    ],
+  },
+  taxefficient: {
+    label: 'Tax-Efficient Growth',
+    title: 'Tax-Efficient Growth Portfolio',
+    capital: 1000000,
+    stats: [
+      { label: 'Equity',   val: '90%'      },
+      { label: 'Cash',     val: '10%'      },
+      { label: 'Turnover', val: 'Low'      },
+      { label: 'Horizon',  val: '10+ yrs'  },
+      { label: 'Risk',     val: 'Med-High' },
+    ],
+    thesis: 'Tailored for high-income clients where tax efficiency is a key consideration alongside growth. Low-turnover, broadly diversified index ETFs generate minimal capital gains distributions. Berkshire Hathaway adds a tax-efficient equity compounder that pays no dividend, deferring all gains.',
+    client: 'A 40-year-old high-income professional — such as a lawyer, physician, or executive — in a high tax bracket focused on maximizing after-tax returns. They do not need income from the portfolio and prefer to defer taxable events as long as possible.',
+    holdings: [
+      { ticker: 'VFV.TO', name: 'Vanguard S&P 500 ETF',           wt: 40 },
+      { ticker: 'XEF.TO', name: 'iShares MSCI EAFE IMI Index ETF', wt: 25 },
+      { ticker: 'XEC.TO', name: 'iShares MSCI Emerging Markets ETF', wt: 15 },
+      { ticker: 'BRK-B',  name: 'Berkshire Hathaway (USD)',       wt: 10 },
+      { ticker: 'CASH',   name: 'Money Market',                    wt: 10 },
+    ],
+    alloc: [
+      { name: 'US Large Cap (S&P 500)', pct: 40, color: '#2d5a4e' },
+      { name: 'Intl Developed',         pct: 25, color: '#3d7a6a' },
+      { name: 'Emerging Markets',       pct: 15, color: '#9a7c3a' },
+      { name: 'Berkshire Hathaway',        pct: 10, color: '#c4a96e' },
+      { name: 'Cash / MM',              pct: 10, color: '#a09888' },
+    ],
+  },
+};
+
+// ─────────────────────────────────────────────
+// FORMATTING
+// ─────────────────────────────────────────────
+const fmt$  = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtPct = n => (n >= 0 ? '+' : '') + n.toFixed(2) + '%';
+const retClr = n => n >= 0 ? 'var(--accent)' : 'var(--red)';
+
+// ─────────────────────────────────────────────
+// PRICE FETCHING — Yahoo Finance via CORS proxy
+// Returns { current, start } — both are closing prices
+// current = most recent EOD close
+// start   = first EOD close in the requested range
+// ─────────────────────────────────────────────
+const _cache = {};
+// Build Yahoo Finance URLs — try query1 then query2, both proxied
+function yahooUrls(ticker, range) {
+  const bases = [
+    `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=${range}`,
+    `https://query2.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=${range}`,
+  ];
+  const urls = [];
+  bases.forEach(base => {
+    urls.push(`https://corsproxy.io/?${encodeURIComponent(base)}`);
+    urls.push(`https://api.allorigins.win/get?url=${encodeURIComponent(base)}`);
+  });
+  return urls;
+}
+
+async function getPrice(ticker, range) {
+  if (ticker === 'CASH') return { current: 1, start: 1 };
+  const key = ticker + '_' + range;
+  if (_cache[key] && Date.now() - _cache[key].t < 3600000) return _cache[key].d;
+
+  for (const url of yahooUrls(ticker, range)) {
+    try {
+      const res = await Promise.race([fetch(url), new Promise((_, r) => setTimeout(r, 8000))]);
+      if (!res || !res.ok) continue;
+      const raw  = await res.text();
+      let json   = JSON.parse(raw);
+      if (json.contents) json = JSON.parse(json.contents);
+      const result = json?.chart?.result?.[0];
+      if (!result) continue;
+      // Get closes — filter nulls/zeros
+      const rawCloses = result.indicators?.quote?.[0]?.close || [];
+      const closes    = rawCloses.filter(v => v != null && v > 0);
+      if (closes.length < 1) continue;
+      // Current = last valid close
+      const current = closes[closes.length - 1];
+      // Start = first valid close in range
+      // For short ranges (1mo/3mo), Yahoo sometimes only returns current price
+      // Fall back to chartPreviousClose or previousClose from meta if only 1 data point
+      let start = closes[0];
+      if (closes.length === 1) {
+        start = result.meta?.chartPreviousClose || result.meta?.previousClose || closes[0];
+      }
+      if (!start || start <= 0) continue;
+      const d = { current, start };
+      _cache[key] = { t: Date.now(), d };
+      return d;
+    } catch(_) { continue; }
+  }
+  return null;
+}
+
+async function getPrices(tickers, range, fallbackRange) {
+  const unique = [...new Set(tickers.filter(t => t !== 'CASH'))];
+  const results = await Promise.all(unique.map(async t => {
+    const d = await getPrice(t, range);
+    // If failed and we have a fallback range, try that instead
+    if (!d && fallbackRange) return await getPrice(t, fallbackRange);
+    return d;
+  }));
+  const map = { CASH: { current: 1, start: 1 } };
+  unique.forEach((t, i) => { if (results[i]) map[t] = results[i]; });
+  return map;
+}
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+let _portfolio      = null;
+let _period         = 'ytd';
+let _hperiod        = 'ytd';
+let _priceCache     = {}; // per-modal session cache (reset on open)
+const _globalCache  = {}; // persistent cache shared across hero + modal
+
+// ─────────────────────────────────────────────
+// RENDER STATS BAR
+// ─────────────────────────────────────────────
+function renderStats(p, period, priceMap) {
+  const el    = document.getElementById('modal-stats');
+  const label = { inception:'Since Inception (Jan 2, 2025)', ytd:'YTD', '1y':'1Y', '6m':'6M', '3m':'3M', '1m':'1M' }[period];
+
+  let value = 0, cost = 0, hasData = false;
+  p.holdings.forEach(h => {
+    const alloc = p.capital * h.wt / 100; // dollar allocation e.g. $125,000
+    if (h.ticker === 'CASH') { value += alloc; cost += alloc; return; }
+    const pm = priceMap && priceMap[h.ticker];
+    if (!pm || !pm.start) { value += alloc; cost += alloc; return; }
+    const shares = alloc / pm.start;  // shares purchased at period start price
+    value += shares * pm.current;     // current value of those shares
+    cost  += alloc;                   // original dollar allocation = cost basis
+    hasData = true;
+  });
+
+  const ret = cost > 0 && hasData ? ((value - cost) / cost) * 100 : null;
+
+  const cell = (lbl, val, color, border) =>
+    `<div style="padding:14px 16px;${border ? 'border-right:1px solid var(--border);' : ''}">
+      <div style="font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">${lbl}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:0.95rem;font-weight:500;color:${color};">${val}</div>
+    </div>`;
+
+  // For inception tab: show return since inception as the first prominent cell
+  // For other tabs: show portfolio size + period return
+  const isInception = period === 'inception';
+
+  el.style.gridTemplateColumns = `repeat(${p.stats.length + (isInception ? 1 : 2)}, 1fr)`;
+  el.innerHTML =
+    (isInception
+      ? cell('Return Since Inception (Jan 2, 2025)', ret !== null ? fmtPct(ret) : '—', ret !== null ? retClr(ret) : 'var(--muted)', true)
+      : cell('Portfolio Size', fmt$(p.capital), 'var(--text)', true) +
+        cell(label + ' Return', ret !== null ? fmtPct(ret) : '—', ret !== null ? retClr(ret) : 'var(--muted)', true)
+    ) +
+    p.stats.map((s, i) => cell(s.label, s.val, 'var(--muted)', i < p.stats.length - 1)).join('');
+}
+
+// ─────────────────────────────────────────────
+// RENDER HOLDINGS TABLE
+// ─────────────────────────────────────────────
+function renderHoldings(p, priceMap, hperiod) {
+  const periodLabel = { inception:'Since Inception (Jan 2, 2025)', ytd:'YTD', '1y':'1Y', '6m':'6M', '3m':'3M', '1m':'1M' }[hperiod];
+
+  document.getElementById('modal-holdings-header').innerHTML = `
+    <div style="display:grid;grid-template-columns:90px 1fr 60px 90px 90px 140px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--bg2);align-items:center;">
+      <span style="font-family:'DM Mono',monospace;font-size:0.62rem;text-transform:uppercase;color:var(--muted);">Ticker</span>
+      <span style="font-family:'DM Mono',monospace;font-size:0.62rem;text-transform:uppercase;color:var(--muted);">Name</span>
+      <span style="font-family:'DM Mono',monospace;font-size:0.62rem;text-transform:uppercase;color:var(--muted);text-align:right;">Wt.</span>
+      <span style="font-family:'DM Mono',monospace;font-size:0.62rem;text-transform:uppercase;color:var(--muted);text-align:right;">Price</span>
+      <span style="font-family:'DM Mono',monospace;font-size:0.62rem;text-transform:uppercase;color:var(--muted);text-align:right;">Alloc.</span>
+      <span style="text-align:right;">
+        <select onchange="changeHperiod(this.value)" style="font-family:'DM Mono',monospace;font-size:0.62rem;text-transform:uppercase;color:var(--muted);background:var(--bg2);border:1px solid var(--border);padding:3px 6px;cursor:pointer;">
+          <option value="ytd" ${hperiod==='ytd'?'selected':''}>YTD Return</option>
+          <option value="1y"  ${hperiod==='1y' ?'selected':''}>1Y Return</option>
+          <option value="6m"  ${hperiod==='6m' ?'selected':''}>6M Return</option>
+          <option value="3m"  ${hperiod==='3m' ?'selected':''}>3M Return</option>
+          <option value="1m"  ${hperiod==='1m' ?'selected':''}>1M Return</option>
+        </select>
+      </span>
+    </div>`;
+
+  document.getElementById('modal-holdings').innerHTML = p.holdings.map((h, i) => {
+    const pm    = priceMap && priceMap[h.ticker];
+    const price = pm ? pm.current : null;
+    const ret   = (pm && h.ticker !== 'CASH') ? ((pm.current - pm.start) / pm.start) * 100 : null;
+    const alloc = fmt$(p.capital * h.wt / 100);
+    return `<div style="display:grid;grid-template-columns:90px 1fr 60px 90px 90px 140px;padding:11px 16px;${i < p.holdings.length-1?'border-bottom:1px solid var(--border);':''}${i%2?'background:rgba(0,0,0,0.02);':''}">
+      <span style="font-family:'DM Mono',monospace;font-size:0.78rem;font-weight:500;color:var(--text);">${h.ticker}</span>
+      <span style="font-size:0.82rem;color:var(--text2);">${h.name}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--text2);text-align:right;">${h.wt}%</span>
+      <span style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--text);text-align:right;">${price ? fmt$(price) : '—'}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--text);text-align:right;">${alloc}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:0.75rem;text-align:right;color:${ret!==null ? retClr(ret) : 'var(--muted)'};">
+        ${h.ticker === 'CASH' ? '—' : ret !== null ? (ret >= 0 ? '▲ +' : '▼ ') + Math.abs(ret).toFixed(2) + '%' : '—'}
+      </span>
+    </div>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────────
+// LOAD PRICES FOR A PERIOD (cached per period)
+// ─────────────────────────────────────────────
+async function loadPeriod(p, period) {
+  // Cache key includes portfolio id so different portfolios don't share maps
+  const cKey = p.label + '_' + period;
+
+  if (_globalCache[cKey]) return _globalCache[cKey];
+
+  let map;
+  if (period === 'inception') {
+    const unique = [...new Set(p.holdings.map(h => h.ticker).filter(t => t !== 'CASH'))];
+    const results = await Promise.all(unique.map(t => getInceptionPrice(t)));
+    map = { CASH: { current: 1, start: 1 } };
+    unique.forEach((t, i) => { if (results[i]) map[t] = results[i]; });
+  } else {
+    // Use slightly longer ranges for short periods to ensure enough data points
+  const range = { ytd:'ytd', '1y':'1y', '6m':'6mo', '3m':'3mo', '1m':'1mo' }[period];
+  // For 1m, also cache a 3mo fetch as fallback
+  const fallbackRange = { '1m':'3mo', '3m':'6mo' }[period];
+    map = await getPrices(p.holdings.map(h => h.ticker), range, fallbackRange);
+  }
+
+  _globalCache[cKey] = map;
+  _priceCache[period] = map;
+  return map;
+}
+
+// Fetch 2y of daily data and find the closing price on Jan 2, 2025
+async function getInceptionPrice(ticker) {
+  if (ticker === 'CASH') return { current: 1, start: 1 };
+  const cacheKey = ticker + '_inception';
+  if (_cache[cacheKey] && Date.now() - _cache[cacheKey].t < 3600000) return _cache[cacheKey].d;
+
+  const INCEPTION_TS = 1735776000; // Jan 2, 2025 00:00 UTC (Unix timestamp)
+
+  for (const url of yahooUrls(ticker, '2y')) {
+    try {
+      const res  = await Promise.race([fetch(url), new Promise((_, r) => setTimeout(r, 8000))]);
+      if (!res || !res.ok) continue;
+      const raw  = await res.text();
+      let json   = JSON.parse(raw);
+      if (json.contents) json = JSON.parse(json.contents);
+      const result     = json?.chart?.result?.[0];
+      if (!result) continue;
+      const timestamps = result.timestamp;
+      const closes     = result.indicators.quote[0].close;
+      if (!timestamps || !closes) continue;
+
+      // Find the index of the first timestamp on or after Jan 2 2025
+      let startIdx = 0;
+      for (let i = 0; i < timestamps.length; i++) {
+        if (timestamps[i] >= INCEPTION_TS) { startIdx = i; break; }
+      }
+
+      // Get the close on that day (Jan 2 2025)
+      const start = closes[startIdx];
+
+      // Current = last valid close
+      const validCloses = closes.filter(v => v > 0);
+      const current = validCloses[validCloses.length - 1];
+
+      if (!start || !current) continue;
+      const d = { current, start };
+      _cache[cacheKey] = { t: Date.now(), d };
+      return d;
+    } catch(_) { continue; }
+  }
+  return null;
+}
+
+// ─────────────────────────────────────────────
+// PERIOD TAB CLICK
+// ─────────────────────────────────────────────
+async function setPeriod(period) {
+  if (!_portfolio) return;
+  _period = period;
+  document.querySelectorAll('.period-btn').forEach(b =>
+    b.classList.toggle('active-period', b.dataset.p === period));
+
+  // Show loading in stats
+  const el = document.getElementById('modal-stats');
+  el.style.gridTemplateColumns = `repeat(${_portfolio.stats.length + 2}, 1fr)`;
+  el.innerHTML = `<div style="padding:14px 16px;grid-column:1/-1;font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);">Loading...</div>`;
+
+  const map = await loadPeriod(_portfolio, period);
+  renderStats(_portfolio, period, map);
+  // If holding period matches, re-render holdings too
+  if (_hperiod === period) renderHoldings(_portfolio, map, _hperiod);
+}
+
+// ─────────────────────────────────────────────
+// HOLDING PERIOD DROPDOWN CHANGE
+// ─────────────────────────────────────────────
+async function changeHperiod(period) {
+  if (!_portfolio) return;
+  _hperiod = period;
+  document.getElementById('modal-holdings').innerHTML =
+    '<div style="padding:20px;text-align:center;font-family:DM Mono,monospace;font-size:0.72rem;color:var(--muted);">Loading...</div>';
+  const map = await loadPeriod(_portfolio, period);
+  renderHoldings(_portfolio, map, period);
+}
+
+// ─────────────────────────────────────────────
+// OPEN MODAL
+// ─────────────────────────────────────────────
+async function openModal(id) {
+  _portfolio   = PORTFOLIOS[id];
+  _period      = 'inception';
+  _hperiod     = 'ytd';
+  _priceCache  = {};
+
+  const p = _portfolio;
+
+  // Populate static content immediately
+  document.getElementById('modal-label').textContent  = p.label;
+  document.getElementById('modal-title').textContent  = p.title;
+  document.getElementById('modal-thesis').textContent = p.thesis;
+  document.getElementById('modal-client').textContent = p.client;
+
+  // Reset period buttons
+  document.querySelectorAll('.period-btn').forEach(b =>
+    b.classList.toggle('active-period', b.dataset.p === 'inception'));
+
+  // Stats placeholder
+  const statsEl = document.getElementById('modal-stats');
+  statsEl.style.gridTemplateColumns = `repeat(${p.stats.length + 2}, 1fr)`;
+  statsEl.innerHTML = `<div style="padding:14px 16px;grid-column:1/-1;font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);letter-spacing:0.08em;">Fetching prices...</div>`;
+
+  // Holdings placeholder
+  document.getElementById('modal-holdings-header').innerHTML = '';
+  document.getElementById('modal-holdings').innerHTML =
+    '<div style="padding:20px;text-align:center;font-family:DM Mono,monospace;font-size:0.72rem;color:var(--muted);">Fetching prices...</div>';
+
+  // Alloc bars (static, always show)
+  document.getElementById('modal-alloc').innerHTML = p.alloc.map(a =>
+    `<div style="display:grid;grid-template-columns:180px 1fr 50px;align-items:center;gap:16px;">
+      <span style="color:var(--text2);font-size:0.8rem;">${a.name}</span>
+      <div style="height:6px;background:rgba(0,0,0,0.07);border-radius:3px;">
+        <div style="width:${a.pct}%;height:100%;background:${a.color};border-radius:3px;"></div>
+      </div>
+      <span style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--text);text-align:right;">${a.pct}%</span>
+    </div>`).join('');
+
+  // Show modal
+  document.getElementById('modal-overlay').style.display = 'block';
+  document.getElementById('modal').style.display        = 'block';
+  document.body.style.overflow = 'hidden';
+
+  // Fetch inception (for stats) and YTD (for holdings) in parallel
+  const [inceptionMap, ytdMap] = await Promise.all([
+    loadPeriod(p, 'inception'),
+    loadPeriod(p, 'ytd'),
+  ]);
+  renderStats(p, 'inception', inceptionMap);
+  renderHoldings(p, ytdMap, 'ytd');
+}
+
+// ─────────────────────────────────────────────
+// CLOSE MODAL
+// ─────────────────────────────────────────────
+function closeModal() {
+  document.getElementById('modal-overlay').style.display = 'none';
+  document.getElementById('modal').style.display        = 'none';
+  document.body.style.overflow = '';
+}
+
+// ─────────────────────────────────────────────
+// HERO CARD — shows Core Growth YTD
+// ─────────────────────────────────────────────
+async function updateHeroCard() {
+  const p = PORTFOLIOS.growth;
+  const map = await loadPeriod(p, 'inception');
+  let value = 0, cost = 0;
+  p.holdings.forEach(h => {
+    const alloc = p.capital * h.wt / 100; // dollar allocation e.g. $125,000
+    if (h.ticker === 'CASH') { value += alloc; cost += alloc; return; }
+    const pm = map[h.ticker];
+    if (!pm || !pm.start) return;
+    const shares = alloc / pm.start;   // shares bought at period start price
+    value += shares * pm.current;      // current value
+    cost  += alloc;                    // original allocation = cost basis
+  });
+  const ret = cost > 0 ? ((value - cost) / cost) * 100 : null;
+  const ve  = document.getElementById('hero-port-value');
+  const re  = document.getElementById('hero-port-return');
+  if (ve) ve.textContent = ret !== null ? (ret >= 0 ? '+' : '') + ret.toFixed(2) + '%' : '—';
+  if (re) {
+    re.innerHTML = ret !== null
+      ? `<span style="color:${retClr(ret)}">${ret >= 0 ? '▲' : '▼'} Since Inception (Jan 2, 2025)</span>`
+      : '<span style="color:var(--muted)">Fetching prices...</span>';
+  }
+}
+
+// ─────────────────────────────────────────────
+// SPARKLINE + OBSERVERS (unchanged)
+// ─────────────────────────────────────────────
+const spark = document.getElementById('spark');
+if (spark) {
+  const heights = [30, 45, 38, 52, 48, 62, 55, 70, 60, 75, 68, 82, 78, 88];
+  heights.forEach((h, i) => {
+    const bar = document.createElement('div');
+    bar.className = `spark-bar ${h >= (heights[i-1] || 30) ? 'up' : 'down'}`;
+    bar.style.height = h + '%';
+    spark.appendChild(bar);
+  });
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.port-card, .recap-item, .skill-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+window.addEventListener('load', updateHeroCard);</script>
+
+
+
+
+
+<!-- MARKET RECAPS -->
+<section id="recaps">
+  <div class="section-inner">
+    <div class="section-label">Weekly Commentary</div>
+    <h2 class="section-title">Market Recaps</h2>
+    <p class="section-sub">Weekly commentary covering macro developments, equity market moves, fixed income, and portfolio implications — written in the style of a client letter.</p>
+    <div class="recap-list" style="border:1px solid var(--border); padding: 48px 32px; text-align:center;">
+      <p style="font-family:'DM Mono',monospace; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Coming Soon — First recap publishing shortly</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">Background</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am a <strong>Finance student</strong> at the University of Alberta with a strong interest in wealth management and helping individuals make informed financial decisions. My experience working in a banking environment has strengthened my attention to detail, professionalism, and ability to work with clients in a regulated setting.</p>
+        <p>To further develop my skills, I created this portfolio project to <strong>simulate real-world wealth management scenarios</strong>. It includes client-focused investment strategies, financial planning models, and market insights — all designed to reflect how advisors support clients in achieving their long-term financial goals.</p>
+        <p>Outside of academics, I enjoy staying active through weightlifting and golf. Golf, in particular, has strengthened my patience, discipline, and long-term thinking — qualities that I believe translate directly to investing and wealth management. I value consistency, continuous improvement, and approaching challenges with a long-term mindset both in and outside of finance.</p>
+      </div>
+
+      <div>
+        <div class="section-label" style="margin-bottom:16px">Relevant Coursework</div>
+        <ul class="coursework-list">
+          <li><span>FIN 312 – Investment Principles <span style="color:var(--muted);font-size:0.78rem;">(portfolio theory, asset pricing)</span></span></li>
+          <li><span>FIN 322 – Capital Investments <span style="color:var(--muted);font-size:0.78rem;">(DCF, NPV, capital budgeting)</span></span></li>
+          <li><span>FIN 414 – Operation of Financial Institutions <span style="color:var(--muted);font-size:0.78rem;">(banking, regulation, risk)</span></span></li>
+          <li><span>ACCTG 211 – Introductory Financial Accounting <span style="color:var(--muted);font-size:0.78rem;">(financial statements, analysis)</span></span></li>
+        </ul>
+
+        <div class="section-label" style="margin-top:36px; margin-bottom:16px">Activities</div>
+        <ul class="coursework-list">
+          <li><span>RMBS 61 – 2026 Delegate</span></li>
+          <li><span>Business Finance Association – General Member</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <div class="section-label" style="text-align:center">Get In Touch</div>
+      <h2 class="section-title" style="text-align:center">Let's Connect</h2>
+      <p class="section-sub" style="margin: 0 auto 0; text-align:center;">I'm actively looking for wealth management internship opportunities for Summer 2026. If you're a recruiter, advisor, or fellow finance student, I'd love to connect.</p>
+      <div class="contact-links">
+        <div class="contact-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span id="email-display">kylemknowlson&#64;gmail.com</span>
+        </div>
+        <a href="https://www.linkedin.com/in/kyleknowlson/" target="_blank" class="contact-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>All portfolios are simulated for educational purposes. Not investment advice.</p>
+  <p id="footer-email">kylemknowlson&#64;gmail.com</p>
+</footer>
+
+<script>
+  // Generate sparkline bars
+  const spark = document.getElementById('spark');
+  const heights = [30, 45, 38, 52, 48, 62, 55, 70, 60, 75, 68, 82, 78, 88];
+  const prev = [30, 45, 38, 52, 48, 62, 55, 70, 60, 75, 68, 82];
+  heights.forEach((h, i) => {
+    const bar = document.createElement('div');
+    bar.className = `spark-bar ${h >= (heights[i-1] || 30) ? 'up' : 'down'}`;
+    bar.style.height = h + '%';
+    spark.appendChild(bar);
+  });
+
+  // Tab switching (visual only)
+  document.querySelectorAll('.port-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.port-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Intersection observer for section fade-in
+  const
